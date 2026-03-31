@@ -1,0 +1,17 @@
+{
+  "name": "Sehat Ras – Sehat ka Ras",
+  "short_name": "Sehat Ras",
+  "description": "Natural health juices for everyday wellness. 100% natural ingredients.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9F6",
+  "theme_color": "#6BBF59",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
