@@ -119,6 +119,7 @@ export default function FatLossSection() {
                 src="https://images.pexels.com/photos/5924554/pexels-photo-5924554.jpeg?auto=compress&cs=tinysrgb&w=600"
                 alt="Thermo Detox Fat Loss Ras"
                 fill
+                sizes="256px"
                 className="object-cover rounded-3xl shadow-2xl"
               />
               <div className="absolute inset-0 rounded-3xl ring-1 ring-[#A4D65E]/40" />

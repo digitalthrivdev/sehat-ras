@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 
 export default function Error({
   error,
@@ -42,8 +41,8 @@ export default function Error({
 
       {/* Card */}
       <div className="relative z-10 text-center max-w-lg w-full">
-        {/* Logo */}
-        <Link href="/" className="inline-flex items-center gap-2 mb-10">
+        {/* Logo — not linked */}
+        <div className="inline-flex items-center gap-2 mb-10" aria-label="Sehat Ras">
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#6BBF59] to-[#2F6B3A] flex items-center justify-center shadow-md">
             <span className="text-white font-bold text-sm">SR</span>
           </div>
@@ -51,7 +50,7 @@ export default function Error({
             <p className="font-heading font-bold text-lg text-[#1A1A1A] tracking-wide">SEHAT RAS</p>
             <p className="text-[10px] text-[#6B7280] font-hindi">सेहत का रस</p>
           </div>
-        </Link>
+        </div>
 
         {/* Error icon */}
         <div className="relative mb-6 flex items-center justify-center">
@@ -83,7 +82,7 @@ export default function Error({
         </p>
         <p className="text-[#6B7280] text-base leading-relaxed mb-8">
           Our ras spilled somewhere it shouldn&apos;t have.
-          Don&apos;t worry — try refreshing or head back home.
+          Don&apos;t worry — try refreshing or go back.
         </p>
 
         {/* Error digest (dev helper) */}
@@ -106,15 +105,16 @@ export default function Error({
             </svg>
             Try Again
           </button>
-          <Link
-            href="/"
+          <button
+            type="button"
+            onClick={() => window.history.back()}
             className="btn-outline font-heading font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to Home
-          </Link>
+            Go back
+          </button>
         </div>
       </div>
     </div>

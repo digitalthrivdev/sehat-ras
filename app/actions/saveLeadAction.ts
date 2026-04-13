@@ -1,5 +1,7 @@
 "use server";
 
+import { buildPlanDetailsForApi } from "../../lib/detoxPlans";
+
 export type LeadFormState = {
   success: boolean;
   error?: string;
@@ -19,6 +21,10 @@ export async function saveLeadAction(
   const name = (formData.get("name") as string)?.trim();
   const phone = (formData.get("phone") as string)?.trim();
   const city = (formData.get("city") as string)?.trim();
+  const product = ((formData.get("product") as string) ?? "").trim();
+  const plan = ((formData.get("plan") as string) ?? "").trim();
+  const planIdRaw = ((formData.get("planId") as string) ?? "").trim();
+  const planDetails = buildPlanDetailsForApi(planIdRaw || null);
 
   // Server-side validation
   if (!name || name.length < 2) {
@@ -37,10 +43,30 @@ export async function saveLeadAction(
   }
 
   try {
+    const payload: Record<string, unknown> = {
+      name,
+      phone,
+      city,
+      product: product.length > 0 ? product : "General inquiry",
+      plan: plan.length > 0 ? plan : "Not specified",
+      planId: planDetails?.id ?? "",
+      planPrice: planDetails != null ? planDetails.price : "",
+      planCurrency: planDetails?.currency ?? "",
+      planLabelEn: planDetails?.labelEn ?? "",
+      planLabelHi: planDetails?.labelHi ?? "",
+      planOfferEn: planDetails?.en.offer ?? "",
+      planDurationEn: planDetails?.en.duration ?? "",
+      planDescriptionEn: planDetails?.en.description ?? "",
+      planOfferHi: planDetails?.hi.offer ?? "",
+      planDurationHi: planDetails?.hi.duration ?? "",
+      planDescriptionHi: planDetails?.hi.description ?? "",
+      planDetails: planDetails ?? null,
+    };
+
     const res = await fetch(scriptUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, city }),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {

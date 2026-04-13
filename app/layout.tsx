@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
+import Providers from "./components/Providers";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -105,7 +106,9 @@ export default function RootLayout({
       lang="hi"
       className={`${poppins.variable} ${inter.variable} ${notoDevanagari.variable}`}
     >
-      <body className="min-h-screen overflow-x-hidden">{children}</body>
+      <body className="min-h-screen overflow-x-hidden">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

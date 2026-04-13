@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import WhyUs from "./components/WhyUs";
 import Products from "./components/Products";
+import SubProducts from "./components/SubProducts";
 import FatLossSection from "./components/FatLossSection";
 import HowItWorks from "./components/HowItWorks";
 import Benefits from "./components/Benefits";
@@ -16,14 +17,14 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="pb-24 md:pb-0">
         <Hero />
-        <About />
-        <WhyUs />
         <Products />
-        <FatLossSection />
+        <SubProducts />
         <HowItWorks />
         <Benefits />
+        <WhyUs />
+        <About />
         <Testimonials />
         <EmailCapture />
       </main>
